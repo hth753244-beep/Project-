@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هفته‌های باقی‌مانده (کامل)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e3e3dc;--lived:#c9c9c0;--now:#e8590c;--left:#2b8a3e;--blue:#1c7ed6;--vio:#7048e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#f0f0ea;--mut:#9a9a92;--card:#1e1e1c;--line:#33332f;--lived:#4a4a45;--now:#ff922b;--left:#51cf66;--blue:#74c0fc;--vio:#b197fc}}
+:root[data-theme="dark"]{--bg:#141413;--fg:#f0f0ea;--mut:#9a9a92;--card:#1e1e1c;--line:#33332f;--lived:#4a4a45;--now:#ff922b;--left:#51cf66;--blue:#74c0fc;--vio:#b197fc}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.7;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:600px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 12px}h2{font-size:1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:.82rem;color:var(--mut);flex:1;min-width:90px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;box-sizing:border-box}
+input,select,textarea{width:100%;margin-top:4px}
+textarea{min-height:80px;resize:vertical}
+button{cursor:pointer;background:var(--card)}button.p{background:var(--left);color:#fff;border-color:var(--left)}
+.big{font-size:2.8rem;font-weight:700;color:var(--left);line-height:1.2}
+.sub{color:var(--mut);font-size:.82rem}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px;display:flex}.bar i{display:block;height:100%}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.s b{display:block;font-size:1.1rem}.s span{font-size:.76rem;color:var(--mut)}
+.leg{display:flex;gap:14px;font-size:.8rem;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:5px;border-radius:2px;background:var(--c)}
+#grid{display:grid;grid-template-columns:repeat(52,1fr);gap:1px;direction:ltr}
+#grid i{aspect-ratio:1;border:1px solid var(--left);box-sizing:border-box;opacity:.55;cursor:pointer}
+#grid i.l{background:var(--lived);border-color:var(--lived);opacity:1}
+#grid i.n{background:var(--now);border-color:var(--now);opacity:1}
+#grid i.d{margin-bottom:3px}
+#grid i.r1{background:#e03131;border-color:#e03131;opacity:1}#grid i.r2{background:#f08c00;border-color:#f08c00;opacity:1}#grid i.r3{background:#fab005;border-color:#fab005;opacity:1}#grid i.r4{background:#74b816;border-color:#74b816;opacity:1}#grid i.r5{background:#2f9e44;border-color:#2f9e44;opacity:1}
+#grid i.e{box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 5px var(--vio)}
+.ms,.ev,.dl{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.ms:last-child,.ev:last-child,.dl:last-child{border:0}.ms.done{color:var(--mut);text-decoration:line-through}
+.ev{cursor:pointer}.dl{flex-direction:column;gap:0}.dl small{color:var(--mut)}
+.d3 div{font-size:.84rem}.d3 small{color:var(--mut);margin-inline-end:4px}
+.gl{display:flex;gap:8px;align-items:center;margin-top:6px}.gl input[type=checkbox]{width:22px;height:22px;margin:0;flex:none}.gl input[type=text]{margin:0}
+.rt{display:flex;gap:6px;margin:6px 0}.rt button{flex:1;padding:8px 0}.rt button.on{outline:2px solid var(--fg)}
+.ban{background:var(--now);color:#fff;border:0}.ban button{background:#fff3;color:#fff;border-color:#fff8;margin-top:6px}
+.ov{position:fixed;inset:0;background:#0007;display:none;z-index:9;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sh{background:var(--card);width:100%;max-width:600px;max-height:90%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:10px}.nav button{flex:1}
+</style>
+</head>
+<body>
+<main>
+<h1>هفته‌های باقی‌مانده از عمر</h1>
+
+<div class="card">
+<div class="row">
+<label>تقویم ورود تاریخ تولد<select id="cal"><option value="p">شمسی</option><option value="g">میلادی</option><option value="h">قمری (هجری)</option></select></label>
+<label>سال<input type="number" id="by" inputmode="numeric"></label>
+<label>ماه<input type="number" id="bm" min="1" max="12" inputmode="numeric"></label>
+<label>روز<input type="number" id="bd" min="1" max="31" inputmode="numeric"></label>
+</div>
+<div class="row" style="margin-top:8px">
+<label>امید به زندگی (سال)<input type="number" id="exp" min="30" max="120" value="80"></label>
+<label>خواب در روز (ساعت)<input type="number" id="sl" min="0" max="16" step="0.5" value="8"></label>
+<label>کار/درس در روز (ساعت)<input type="number" id="wk" min="0" max="16" step="0.5" value="8"></label>
+</div>
+<div class="sub" id="berr" style="margin-top:6px"></div>
+</div>
+
+<div id="ban" class="card ban" hidden></div>
+
+<div id="out" hidden>
+<div class="card">
+<div class="sub">هفته باقی‌مانده</div>
+<div class="big" id="left">0</div>
+<div class="bar"><i id="pb" style="background:var(--now)"></i></div>
+<div class="sub" id="pct" style="margin-top:4px"></div>
+</div>
+
+<div class="card"><h2>هدف‌های این هفته</h2><div id="cur"></div>
+<div class="nav"><button id="curOpen">یادداشت و امتیاز این هفته</button></div></div>
+
+<div class="card"><h2>تاریخ‌ها در سه تقویم</h2><div id="dates"></div></div>
+
+<div class="card"><h2>سن و زمان</h2><div class="g">
+<div class="s"><b id="age">-</b><span>سن دقیق</span></div>
+<div class="s"><b id="nb">-</b><span>تا تولد بعدی</span></div>
+<div class="s"><b id="lived">-</b><span>هفته‌ی گذشته</span></div>
+<div class="s"><b id="days">-</b><span>روز باقی‌مانده</span></div>
+<div class="s"><b id="hours">-</b><span>ساعت باقی‌مانده</span></div>
+<div class="s"><b id="months">-</b><span>ماه باقی‌مانده</span></div>
+<div class="s"><b id="years">-</b><span>سال باقی‌مانده</span></div>
+<div class="s"><b id="seas">-</b><span>فصل باقی‌مانده</span></div>
+<div class="s"><b id="nor">-</b><span>نوروز باقی‌مانده (حدود)</span></div>
+<div class="s"><b id="fri">-</b><span>جمعه‌ی باقی‌مانده</span></div>
+</div></div>
+
+<div class="card"><h2>این زمان صرف چی می‌شه؟</h2>
+<div class="bar" style="height:14px"><i id="b1" style="background:var(--blue)"></i><i id="b2" style="background:var(--vio)"></i><i id="b3" style="background:var(--left)"></i></div>
+<div class="leg"><span style="--c:var(--blue)">خواب: <b id="t1"></b></span><span style="--c:var(--vio)">کار/درس: <b id="t2"></b></span><span style="--c:var(--left)">آزاد: <b id="t3"></b></span></div></div>
+
+<div class="card"><h2>نقاط عطف سنی</h2><div id="ms"></div></div>
+
+<div class="card"><h2>جدول زندگی</h2>
+<div class="sub" style="margin-bottom:8px">روی هر خونه بزن تا امتیاز، یادداشت، هدف یا رخداد همون هفته رو ثبت کنی.</div>
+<div id="grid"></div>
+<div class="leg"><span style="--c:var(--lived)">گذشته</span><span style="--c:var(--now)">هفته‌ی جاری</span><span style="--c:#e03131">بد</span><span style="--c:#2f9e44">عالی</span><span style="--c:var(--vio)">رخداد</span></div>
+<div class="nav"><button id="exp1">ذخیره به‌صورت عکس (والپیپر)</button><button id="ntf">فعال‌سازی اعلان</button></div>
+<div class="sub" id="nmsg" style="margin-top:6px"></div></div>
+
+<div class="card"><h2>رخدادهای زندگی</h2><div id="evs"></div></div>
+</div>
+</main>
+
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="ov" id="ov2"><div class="sh" id="sh2"></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var W=7*864e5,D=864e5,CAL={p:"persian",g:"gregory",h:"islamic-civil"},NM={p:"شمسی",g:"میلادی",h:"قمری"};
+var RC=["","#e03131","#f08c00","#fab005","#74b816","#2f9e44"];
+var S={weeks:{}},birth=null,M={},cur=0,PF={},DF={};
+function fa(n,d){return Number(n).toLocaleString("fa-IR",{maximumFractionDigits:d||0})}
+function ds(dt,c){var f=DF[c]||(DF[c]=new Intl.DateTimeFormat("fa-IR-u-ca-"+CAL[c],{year:"numeric",month:"long",day:"numeric"}));return f.format(dt)}
+function d3(dt){return '<div class="d3">'+["p","g","h"].map(function(c){return '<div><small>'+NM[c]+'</small>'+ds(dt,c)+'</div>'}).join("")+'</div>'}
+function parts(dt,c){var f=PF[c]||(PF[c]=new Intl.DateTimeFormat("en-u-ca-"+CAL[c]+"-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}));var o={};f.formatToParts(dt).forEach(function(p){o[p.type]=parseInt(p.value,10)});return{y:o.year||o.relatedYear,m:o.month,d:o.day}}
+function fromCal(c,y,m,d){if(c==="g"){var g=new Date(y,m-1,d,12);return g.getFullYear()===y&&g.getMonth()===m-1&&g.getDate()===d?g:null}
+ var gy=c==="p"?y+621:Math.round(y*0.97023+621.57),s=new Date(gy-1,0,1,12);
+ for(var k=0;k<1500;k++){var dt=new Date(s.getTime()+k*D),p=parts(dt,c);if(p.y===y&&p.m===m&&p.d===d)return dt}return null}
+function wkStart(i){return new Date(birth.getFullYear(),birth.getMonth(),birth.getDate()+i*7,12)}
+function ld(k){try{return localStorage.getItem("lw3_"+k)}catch(x){return null}}
+function sv(k,v){try{localStorage.setItem("lw3_"+k,v)}catch(x){}}
+function saveW(){sv("weeks",JSON.stringify(S.weeks))}
+function gw(i,mk){var w=S.weeks[i];if(!w&&mk)w=S.weeks[i]={n:"",r:0,e:"",g:[["",0],["",0],["",0]]};return w}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ageParts(b,n){var y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}return[y,m,d]}
+function setFields(){if(!birth)return;var p=parts(birth,$("cal").value);$("by").value=p.y;$("bm").value=p.m;$("bd").value=p.d}
+function cellCls(i){var c=i<M.lived?"l":i===M.lived?"n":"",w=S.weeks[i];if(w){if(i<=M.lived&&w.r)c=" r"+w.r;if(w.e)c+=" e"}if(i%52===0&&0){}if(Math.floor(i/52)%10===9)c+=" d";return c}
+function paint(i){var el=$("grid").children[i];if(el)el.className=cellCls(i)}
+function goalsHTML(i){var w=gw(i)||{g:[["",0],["",0],["",0]]},h="";
+ for(var k=0;k<3;k++)h+='<div class="gl"><input type="checkbox" data-w="'+i+'" data-f="gd" data-k="'+k+'"'+(w.g[k][1]?" checked":"")+'><input type="text" placeholder="هدف '+fa(k+1)+'" data-w="'+i+'" data-f="gt" data-k="'+k+'" value="'+esc(w.g[k][0])+'"></div>';return h}
+function render(){
+ var y=parseFloat($("exp").value),sl=parseFloat($("sl").value)||0,wk=parseFloat($("wk").value)||0,now=new Date();
+ if(!birth||!y||birth>now){$("out").hidden=true;return}
+ var total=Math.round(y*52),lived=Math.floor((now-birth)/W);if(lived>total)lived=total;
+ var left=total-lived,end=new Date(birth.getTime()+total*W),days=Math.max(0,Math.ceil((end-now)/D)),p=Math.round(lived/total*100);
+ M={total:total,lived:lived,left:left};
+ $("left").textContent=fa(left);$("pb").style.width=p+"%";
+ $("pct").textContent=fa(lived)+" هفته از "+fa(total)+" گذشته ("+fa(p)+"٪)";
+ var a=ageParts(birth,now);$("age").textContent=fa(a[0])+" سال، "+fa(a[1])+" ماه، "+fa(a[2])+" روز";
+ var nb=new Date(now.getFullYear(),birth.getMonth(),birth.getDate());if(nb<=now)nb.setFullYear(nb.getFullYear()+1);
+ $("nb").textContent=fa(Math.ceil((nb-now)/D))+" روز";
+ $("lived").textContent=fa(lived);$("days").textContent=fa(days);$("hours").textContent=fa(days*24);
+ $("months").textContent=fa(Math.round(days/30.44));$("years").textContent=fa(days/365.25,1);
+ $("seas").textContent=fa(Math.round(days/91.3));$("nor").textContent=fa(Math.ceil(days/365.25));$("fri").textContent=fa(left);
+ $("dates").innerHTML=[["تولد",birth],["امروز",now],["شروع هفته‌ی جاری",wkStart(lived)],["پایان تقریبی",end]].map(function(r){return '<div class="dl"><b>'+r[0]+'</b>'+d3(r[1])+'</div>'}).join("");
+ var free=Math.max(0,24-sl-wk);
+ $("t1").textContent=fa(days*sl/24)+" روز";$("t2").textContent=fa(days*wk/24)+" روز";$("t3").textContent=fa(days*free/24)+" روز";
+ $("b1").style.width=(sl/24*100)+"%";$("b2").style.width=(wk/24*100)+"%";$("b3").style.width=(free/24*100)+"%";
+ var h="";[18,25,30,40,50,60,65,70].forEach(function(m){if(m>y)return;var w=m*52-lived,dn=w<=0;h+='<div class="ms'+(dn?' done':'')+'"><span>سن '+fa(m)+'</span><span>'+(dn?'گذشته':fa(w)+' هفته مانده ('+fa(w/52,1)+' سال)')+'</span></div>'});$("ms").innerHTML=h;
+ var g="";for(var i=0;i<total;i++)g+='<i data-i="'+i+'" class="'+cellCls(i)+'"></i>';$("grid").innerHTML=g;
+ $("cur").innerHTML=goalsHTML(lived);
+ evList();banner(lived);$("out").hidden=false}
+function evList(){var h="",ks=Object.keys(S.weeks).filter(function(k){return S.weeks[k].e}).sort(function(a,b){return a-b});
+ ks.forEach(function(k){h+='<div class="ev" data-open="'+k+'"><span>'+esc(S.weeks[k].e)+'</span><span class="sub">هفته‌ی '+fa(+k+1)+' · '+ds(wkStart(+k),"p")+'</span></div>'});
+ $("evs").innerHTML=h||'<div class="sub">هنوز رخدادی ثبت نشده. توی ویرایشگر هر هفته یه رخداد بنویس.</div>'}
+function banner(lived){var s=ld("seen"),b=$("ban");
+ if(s===null||s===""){sv("seen",lived);return}
+ if(+s!==lived){b.hidden=false;b.innerHTML="هفته‌ی "+fa(lived+1)+" شروع شد: یه هفته‌ی دیگه کم شد. این هفته چی می‌خوای بسازی؟<br><button id='bok'>باشه، هدف می‌نویسم</button>";
+  $("bok").onclick=function(){sv("seen",lived);b.hidden=true;$("cur").scrollIntoView()};
+  if("Notification" in window&&Notification.permission==="granted"){try{new Notification("هفته‌ی جدید شروع شد",{body:"یه هفته‌ی دیگه کم شد. این هفته چی می‌خوای بسازی؟"})}catch(x){}}}
+ else b.hidden=true}
+function openW(i){if(i<0||i>=M.total)return;cur=i;var w=gw(i)||{n:"",r:0,e:""},fut=i>M.lived;
+ var rt="";for(var r=1;r<=5;r++)rt+='<button data-r="'+r+'" class="'+(w.r===r?"on":"")+'" style="border-color:'+RC[r]+'">'+fa(r)+'</button>';
+ $("sh").innerHTML='<h2>هفته‌ی '+fa(i+1)+' از '+fa(M.total)+' (سن '+fa(Math.floor(i/52))+')</h2>'+d3(wkStart(i))
+ +'<div class="sub" style="margin-top:8px">امتیاز هفته (۱ بد تا ۵ عالی)'+(fut?" - برای هفته‌ی آینده فقط بعد از شروعش رنگ می‌گیره":"")+'</div><div class="rt">'+rt+'</div>'
+ +'<label>رخداد مهم این هفته<input type="text" data-w="'+i+'" data-f="e" value="'+esc(w.e||"")+'"></label>'
+ +'<label style="margin-top:8px">یادداشت<textarea data-w="'+i+'" data-f="n">'+esc(w.n||"")+'</textarea></label>'
+ +'<div class="sub" style="margin-top:8px">هدف‌ها</div>'+goalsHTML(i)
+ +'<div class="nav"><button id="pv">هفته‌ی قبل</button><button class="p" id="cl">بستن</button><button id="nx">هفته‌ی بعد</button></div>';
+ $("ov").classList.add("on");
+ $("pv").onclick=function(){openW(cur-1)};$("nx").onclick=function(){openW(cur+1)};$("cl").onclick=closeW;
+ $("sh").querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){var w=gw(cur,1),r=+b.dataset.r;w.r=w.r===r?0:r;saveW();paint(cur);openW(cur)}})}
+function closeW(){$("ov").classList.remove("on");$("cur").innerHTML=goalsHTML(M.lived);evList()}
+document.addEventListener("input",function(e){var t=e.target,w=t.dataset&&t.dataset.w;if(w===undefined)return;var o=gw(+w,1),f=t.dataset.f,k=+t.dataset.k;
+ if(f==="gt")o.g[k][0]=t.value;else if(f==="gd")o.g[k][1]=t.checked?1:0;else o[f]=t.value;saveW();if(f==="e")paint(+w)});
+$("grid").addEventListener("click",function(e){var i=e.target.dataset&&e.target.dataset.i;if(i!==undefined)openW(+i)});
+$("evs").addEventListener("click",function(e){var el=e.target.closest("[data-open]");if(el)openW(+el.dataset.open)});
+$("curOpen").onclick=function(){openW(M.lived)};
+$("ov").addEventListener("click",function(e){if(e.target===$("ov"))closeW()});
+$("ov2").addEventListener("click",function(e){if(e.target===$("ov2"))$("ov2").classList.remove("on")});
+function fromFields(){var c=$("cal").value,y=+$("by").value,m=+$("bm").value,d=+$("bd").value;
+ if(!y||!m||!d){return}var dt=fromCal(c,y,m,d);
+ if(!dt){$("berr").textContent="تاریخ معتبر نیست.";return}
+ $("berr").textContent="";birth=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+ sv("birth",dt.getFullYear()+"-"+(dt.getMonth()+1)+"-"+dt.getDate());render()}
+["by","bm","bd"].forEach(function(k){$(k).addEventListener("input",fromFields)});
+$("cal").addEventListener("change",function(){sv("cal",$("cal").value);setFields()});
+["exp","sl","wk"].forEach(function(k){$(k).addEventListener("input",function(){sv(k,$(k).value);render()})});
+$("ntf").onclick=function(){if(!("Notification" in window)){$("nmsg").textContent="مرورگرت اعلان رو پشتیبانی نمی‌کنه.";return}
+ Notification.requestPermission().then(function(r){$("nmsg").textContent=r==="granted"?"فعال شد. اعلان فقط وقتی نشون داده می‌شه که صفحه رو توی هفته‌ی جدید باز کنی. برای یادآوری واقعی از ساعت/یادآور گوشی هم استفاده کن.":"اجازه داده نشد."})};
+$("exp1").onclick=function(){var w=1080,h=1920,c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+ x.fillStyle="#141413";x.fillRect(0,0,w,h);x.textAlign="center";x.direction="rtl";
+ x.fillStyle="#f0f0ea";x.font="bold 54px Tahoma,sans-serif";x.fillText("هفته‌های باقی‌مانده",w/2,130);
+ x.fillStyle="#51cf66";x.font="bold 150px Tahoma,sans-serif";x.fillText(fa(M.left),w/2,300);
+ x.fillStyle="#9a9a92";x.font="36px Tahoma,sans-serif";x.fillText(fa(M.lived)+" هفته از "+fa(M.total)+" گذشته",w/2,370);
+ var rows=Math.ceil(M.total/52),gap=Math.floor((rows-1)/10)*6,step=Math.min(960/52,(1400-gap)/rows),ox=(w-step*52)/2,oy=440;
+ for(var i=0;i<M.total;i++){var col=i%52,row=Math.floor(i/52),X=ox+col*step,Y=oy+row*step+Math.floor(row/10)*6,o=S.weeks[i];
+  if(i<M.lived){x.fillStyle=o&&o.r?RC[o.r]:"#4a4a45";x.fillRect(X,Y,step-1.5,step-1.5)}
+  else if(i===M.lived){x.fillStyle="#ff922b";x.fillRect(X,Y,step-1.5,step-1.5)}
+  else{x.strokeStyle="#2f7d3f";x.lineWidth=1;x.strokeRect(X+.5,Y+.5,step-2.5,step-2.5)}}
+ var u=c.toDataURL("image/png");
+ $("sh2").innerHTML='<h2>عکس آماده شد</h2><img src="'+u+'" style="width:100%;border-radius:10px"><div class="sub" style="margin:8px 0">روی عکس نگه دار و «ذخیره» رو بزن، یا دکمه‌ی دانلود.</div><div class="nav"><a href="'+u+'" download="life-weeks.png"><button class="p" style="width:100%">دانلود</button></a><button id="c2">بستن</button></div>';
+ $("ov2").classList.add("on");$("c2").onclick=function(){$("ov2").classList.remove("on")}};
+(function init(){var c=ld("cal");if(c)$("cal").value=c;["exp","sl","wk"].forEach(function(k){var v=ld(k);if(v)$(k).value=v});
+ try{S.weeks=JSON.parse(ld("weeks")||"{}")}catch(x){S.weeks={}}
+ var b=ld("birth");if(b){var q=b.split("-");birth=new Date(+q[0],+q[1]-1,+q[2]);setFields()}render()})();
+</script>
+</body>
+</html>
